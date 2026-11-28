@@ -1,0 +1,57 @@
+=== check_theorem_a.py
+grid runs: {'n': 900, 'crit_mismatch': 0, 'bound_viol': 0, 'thmA_viol': 0, 'thmA_tested': 576, 'empty_window': 324, 'min_margin': 0.12495696170113546}
+Simpson vs quad, worst abs diff in q*t: 7.993605777301127e-14
+chord inequality violations: 0
+=== check_theorem_a_part2.py
+C2 time identity, worst relative diff: 1.7208456881689926e-15
+C5 shape of h: 30 parameter pairs OK; derivative formula worst diff 1.37e-10
+independent ODE runs: 257 with a non-empty window, Theorem A violations: 0; frozen log-odds linearity error 4.2e-13
+=== check_theorem_a_part3.py
+(b) two-sided bound on C: 900 runs, violations 0
+(d) crossover multiple relative to m*, and whether spending ever falls back before 50%:
+    b     es   eu  |   m*    | universal m1 | x0=1e-2  1e-3  1e-4  1e-6  1e-9 | fall-back
+   0.32 1.00 0.0 |     13.3 |    37.12 | 1.1223  1.0095  1.0009  1.0000  1.0000 | False
+   0.32 0.50 0.5 |    9.456 |     54.5 | 1.0946  1.0077  1.0008  1.0000  1.0000 | False
+   0.32 0.50 0.0 |      177 |    599.8 |   none  1.4857  1.0250  1.0002  1.0000 | False
+   0.32 0.25 0.0 | 3.132e+04 | 1.239e+05 |   none    none    none  1.0624  1.0001 | False
+   0.32 0.50 0.8 |    2.307 |    20.99 | 1.0043  1.0004  1.0000  1.0000  1.0000 | False
+   0.15 1.00 0.0 |     9.29 |    58.42 | 1.0934  1.0076  1.0007  1.0000  1.0000 | False
+   0.15 0.50 0.0 |    86.31 |    885.2 |   none  1.2545  1.0173  1.0002  1.0000 | False
+   0.60 1.50 0.3 |    3.836 |    7.547 | 1.0096  1.0009  1.0001  1.0000  1.0000 | False
+=== check_single_crossing.py
+{'runs': 1200, 'cond': 661, 'cond_nonempty': 632, 'cond_multi': 0, 'all_multi': 12, 'D_not_incr': 0, 'D_neg_after_zero': 0, 'deriv_identity': 1.3298791839630453e-07, 'first_cross_below_mD': 0}
+=== check_fallback_example.py
+b=0.32 es=0.10 eu=0.5 x0=1e-06: m*=7.56e+04 (x0*m*=0.076), m1=1.203e+06 (x0*m1=1.2) | sign changes at x = [0.1271, 0.3372] | max lnR between = 2.19e-02
+b=0.15 es=0.25 eu=0.0 x0=1e-05: m*=7449 (x0*m*=0.074), m1=1.224e+05 (x0*m1=1.22) | sign changes at x = [0.1147, 0.3845] | max lnR between = 3.29e-02
+b=0.05 es=0.50 eu=0.0 x0=0.001: m*=62.75 (x0*m*=0.063), m1=1.22e+04 (x0*m1=12.2) | sign changes at x = [0.0758, 0.4959] | max lnR between = 3.41e-02
+=== check_market_size.py
+  b    es   eu |    m*   doublings | proven sufficient market multiple 2*m1 | smallest multiple that works in simulation | 2*m*
+ 0.32 1.00 0.0 |      13.3    3.7 |      74.24 |      44.43 |      26.61
+ 0.32 0.50 0.5 |     9.456    3.2 |        109 |      37.51 |      18.91
+ 0.32 0.50 0.0 |       177    7.5 |       1200 |      830.6 |      353.9
+ 0.32 0.25 0.0 | 3.132e+04   14.9 |  2.478e+05 |  1.903e+05 |  6.264e+04
+ 0.32 0.50 0.8 |     2.307    1.2 |      41.97 |      5.591 |      4.615
+ 0.32 1.00 0.8 |     1.519    0.6 |      14.39 |      3.202 |      3.038
+ 0.15 1.00 0.0 |      9.29    3.2 |      116.8 |      37.51 |      18.58
+ 0.15 0.50 0.5 |     8.221    3.0 |      336.5 |      37.26 |      16.44
+=== check_usage_learning.py
+(1) no saturation, natural start: 64 parameter sets, worst |L - beta ln m| = 1.6e-12, worst |ln R - h(m)| = 8.9e-12
+(2) with saturation: crossover multiple / formula m*, by start (natural, 3x experience, 1/3 experience) and x0
+   b=0.15 eu=0.0 es=1.00 beta=0.130 m*=8.983 doublings=3.2 | 1.0001  1.0001  1.3477  0.8114
+   b=0.15 eu=0.5 es=0.50 beta=0.150 m*=8.221 doublings=3.0 | 1.0001  1.0001  1.3718  0.7924
+   b=0.15 eu=0.0 es=0.50 beta=0.140 m*=83.24 doublings=6.4 | 1.0002  1.0003  1.8952  0.6298
+   b=0.15 eu=0.8 es=0.50 beta=0.157 m*=2.264 doublings=1.2 | 1.0000  1.0001  1.0645  0.9310
+   b=0.15 eu=0.5 es=1.00 beta=0.140 m*=2.856 doublings=1.5 | 1.0002  1.0001  1.0908  0.9186
+   b=0.15 eu=0.8 es=1.00 beta=0.146 m*=1.504 doublings=0.6 | 1.0001  1.0000  1.0136  0.9788
+   b=0.15 eu=0.3 es=0.25 beta=0.151 m*=417.2 doublings=8.7 | 1.0002  1.0015  2.1705  0.5440
+   b=0.32 eu=0.0 es=1.00 beta=0.242 m*=11.1 doublings=3.5 | 1.0000  1.0001  1.2871  0.8647
+   b=0.32 eu=0.5 es=0.50 beta=0.320 m*=9.456 doublings=3.2 | 1.0001  1.0000  1.3332  0.8234
+   b=0.32 eu=0.0 es=0.50 beta=0.276 m*=142.9 doublings=7.2 | 1.0001  1.0003  1.8306  0.6661
+   b=0.32 eu=0.8 es=0.50 beta=0.354 m*=2.317 doublings=1.2 | 1.0001  1.0001  1.0527  0.9454
+   b=0.32 eu=0.5 es=1.00 beta=0.276 m*=3.016 doublings=1.6 | 1.0000  1.0001  1.0645  0.9495
+   b=0.32 eu=0.8 es=1.00 beta=0.301 m*=1.517 doublings=0.6 | 1.0001  1.0000  1.0082  0.9882
+   b=0.32 eu=0.3 es=0.25 beta=0.325 m*=775.5 doublings=9.6 | 1.0000  1.0021  2.1233  0.5636
+   runs: 56, fall-backs before 50%: 0
+=== check_theorem_b.py
+worst violations (positive = inequality broken)
+runs: 126 done
