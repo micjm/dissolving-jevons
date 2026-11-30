@@ -4,6 +4,7 @@ import Jevons.Correction
 import Jevons.Crossover
 import Jevons.LaunchLength
 import Jevons.TheoremB
+import Jevons.FlatUsage
 
 /-! # Jevons after launch: Theorem A, Propositions 1–2, and Theorem B
 
@@ -92,6 +93,22 @@ theorem theoremA_part1_modelA {beta epsS epsU q x0 : ℝ} {x y : ℝ → ℝ}
   exact theoremA_part1 (mul_pos hb (sub_pos.mpr heu1)) (hle.trans_lt hb1) (mul_pos hb hes)
     hq hx hy hx01 hy01 hxstart hystart hlaunch
 
+/-- The flat-usage Model A window works for every usage multiplier at least one.
+The usage path need not have an elasticity or even be differentiable. -/
+theorem theoremA_flatUsage_window {beta epsS q x0 : ℝ} {x y v : ℝ → ℝ}
+    (hb : 0 < beta) (hb1 : beta < 1) (he : 0 < epsS) (hq : 0 < q)
+    (hx : ∀ t ≥ 0, HasDerivAt x (q * x t * (1 - x t) * (x t / x0) ^ (beta * epsS)) t)
+    (hy : ∀ t ≥ 0, HasDerivAt y (q * y t * (1 - y t)) t)
+    (hx01 : ∀ t ≥ 0, 0 < x t ∧ x t < 1) (hy01 : ∀ t ≥ 0, 0 < y t ∧ y t < 1)
+    (hx0 : x 0 = x0) (hy0 : y 0 = x0) (hv : ∀ t ≥ 0, 1 ≤ v t)
+    (hlaunch : x0 * launchMultiple beta (beta * epsS) ≤ 1 / 2) :
+    ∀ t ≥ 0, x0 * launchMultiple beta (beta * epsS) ≤ x t → x t ≤ 1 / 2 →
+      1 < spendingRatio beta x0 (x t) (y t) * v t := by
+  intro t ht hlo hhalf
+  have h := theoremA_part1 hb hb1 (mul_pos hb he) hq hx hy hx01 hy01 hx0 hy0
+    hlaunch t ht hlo hhalf
+  exact h.trans_le (le_mul_of_one_le_right (zero_lt_one.trans h).le (hv t ht))
+
 /-- **Launch and post-launch corollary.** Combining both regimes gives an actual
 crossover. Its multiple is strictly between one and `m₁`, even if launch ends
 at exactly the midpoint. Existence of a time reaching `m₁` is proved, not assumed. -/
@@ -127,6 +144,9 @@ theorem launch_crossover {lam sig q x0 : ℝ} {x y : ℝ → ℝ}
       exact hmono (show (0 : ℝ) ≤ 0 from le_rfl) hr0.le hr0
     · simpa only [he, mul_comm (launchMultiple lam sig) x0] using hmono hr0.le hT.le hrT
 
+#print axioms theoremA_flatUsage_window
+#print axioms FlatUsage.compare_at_share
+#print axioms FlatUsage.theoremU_flatUsage_window
 #print axioms theoremA_part1
 #print axioms theoremA_part1_modelA
 #print axioms theoremA_part2
